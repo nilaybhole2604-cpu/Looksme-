@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 30px 40px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 92%;
+      z-index: 1;
+    }
+
+    .photo {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #e91e63;
+      font-size: 2.1rem;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 30px;
+      font-size: 1.15rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    button {
+      padding: 16px 42px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4081, #f50057);
+      color: white;
+      box-shadow: 0 10px 20px rgba(245,0,87,0.4);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #333;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      opacity: 0.9;
+      animation: fall 3.5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <img src="IMG-20241116-WA0013.jpg" alt="Us together" class="photo" />
+    <h1>Hey Looksme 💖</h1>
+    <p>Will you be my Valentine?</p>
+    <div class="buttons">
+      <button id="yesBtn">YES 💕</button>
+      <button id="noBtn">NO 🙂</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const card = document.getElementById('card');
+
+    // Gentle NO response (romantic, not evil)
+    noBtn.addEventListener('click', () => {
+      alert("Aww 🥺 take your time… but my heart already chose you ❤️");
+    });
+
+    yesBtn.addEventListener('click', () => {
+      card.innerHTML = `
+        <img src="IMG-20241116-WA0013.jpg" class="photo" />
+        <h1>Happy Valentine’s Day, Looksme ❤️</h1>
+        <p>I’m so lucky to have you 💕</p>
+      `;
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      const colors = ['#ff4081', '#ffd54f', '#ff8a80', '#ce93d8', '#81d4fa'];
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 1.5 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
